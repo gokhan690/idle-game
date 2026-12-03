@@ -1,0 +1,126 @@
+<template>
+<style>
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/OldStandardTT-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/OldStandardTT-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+  #root { position: absolute; inset: 0; overflow: hidden; background: #0c100d; font-family: "Barlow Semi Condensed", sans-serif; color: #ece6d2; }
+  .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .cam img, .cam video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  .cur { position: absolute; left: 0; top: 0; width: 60px; height: 72px; }
+  .cur-tip { transform-origin: 0 0; width: 60px; height: 72px; }
+
+  #play-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .band { position: absolute; left: 192px; bottom: 120px; }
+  .band-in { display: inline-block; padding: 16px 34px 18px 30px; background: rgba(12,16,13,0.9); border-left: 8px solid #d6aa4c; box-shadow: 0 10px 40px rgba(0,0,0,0.5); font-weight: 700; font-size: 58px; line-height: 1.1; white-space: nowrap; }
+  .big .band-in { font-size: 124px; letter-spacing: 0.04em; padding: 6px 40px 12px 34px; }
+  .gold { color: #f2d27a; }
+</style>
+<div id="root" data-composition-id="play" data-width="1920" data-height="1080">
+  <div id="play-stage">
+    <div id="play-cam" class="cam">
+      <video id="play-map" class="clip" data-start="0" data-duration="6.2333" data-track-index="0" muted playsinline src="assets/clip-b.mp4"></video>
+      <video id="play-panels" class="clip" data-start="6.2333" data-duration="5.0667" data-track-index="0" muted playsinline src="assets/clip-c.mp4"></video>
+      <div id="play-cur" class="clip cur" data-start="0" data-duration="11.3" data-track-index="3" data-layout-ignore>
+        <div id="play-cur-pos" class="cur"><div id="play-cur-tip" class="cur-tip"><svg width="60" height="72" viewBox="0 0 30 36"><path d="M2 2 L2 28 L9 21.5 L14 33 L19 30.8 L14 19.6 L24 19.6 Z" fill="#ece6d2" stroke="#0c100d" stroke-width="2.2" stroke-linejoin="round"/></svg></div></div>
+      </div>
+    </div>
+    <div id="play-cap" class="clip band" data-start="0.8" data-duration="5.3" data-track-index="2"><div id="play-cap-in" class="band-in">Tarih akıyor. <span class="gold">Kararı sen ver.</span></div></div>
+    <div id="play-w1" class="clip band big" data-start="6.5" data-duration="1.2" data-track-index="2"><div id="play-w1-in" class="band-in">ARAŞTIR</div></div>
+    <div id="play-w2" class="clip band big" data-start="7.7" data-duration="1.2" data-track-index="2"><div id="play-w2-in" class="band-in">ÜRET</div></div>
+    <div id="play-w3" class="clip band big" data-start="8.9" data-duration="1.2" data-track-index="2"><div id="play-w3-in" class="band-in">KOMUTA ET</div></div>
+    <div id="play-w4" class="clip band big" data-start="10.1" data-duration="1.2" data-track-index="2"><div id="play-w4-in" class="band-in">YÖNET</div></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+    tl.set("#play-cur-pos", { x: 1990, y: 300 }, 0);
+  tl.to("#play-cur-pos", { x: 1862, y: 56, duration: 0.233, ease: "power3.out" }, 0.02);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 0.283);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 0.343);
+  tl.to("#play-cur-pos", { x: 1626, y: 42, duration: 0.14, ease: "power3.out" }, 0.38);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 0.55);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 0.61);
+  tl.to("#play-cur-pos", { x: 1480, y: 560, duration: 0.5, ease: "power2.inOut" }, 0.72);
+  tl.to("#play-cur-pos", { x: 962, y: 750, duration: 0.503, ease: "power3.out" }, 1.75);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 2.283);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 2.343);
+  tl.to("#play-cur-pos", { x: 1130, y: 900, duration: 0.45, ease: "power2.inOut" }, 2.5);
+  tl.to("#play-cur-pos", { x: 960, y: 726, duration: 0.503, ease: "power3.out" }, 4.05);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 4.583);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 4.643);
+  tl.to("#play-cur-pos", { x: 962, y: 750, duration: 0.387, ease: "power3.out" }, 5.3);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 5.717);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 5.777);
+  tl.to("#play-cur-pos", { x: 49, y: 182, duration: 0.52, ease: "power3.out" }, 5.9);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 6.45);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 6.51);
+  tl.to("#play-cur-pos", { x: 49, y: 301, duration: 0.37, ease: "power3.out" }, 7.25);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 7.65);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 7.71);
+  tl.to("#play-cur-pos", { x: 49, y: 659, duration: 0.42, ease: "power3.out" }, 8.4);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 8.85);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 8.91);
+  tl.to("#play-cur-pos", { x: 49, y: 63, duration: 0.47, ease: "power3.out" }, 9.55);
+  tl.to("#play-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 10.05);
+  tl.to("#play-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 10.11);
+  tl.to("#play-cur-pos", { x: 330, y: 330, duration: 0.5, ease: "power2.inOut" }, 10.3);
+  tl.to("#play-cam", { scale: 1.16, x: -154, y: -102, duration: 0.45, ease: "power2.inOut" }, 1.4);
+  tl.to("#play-cam", { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.inOut" }, 2.36);
+  tl.to("#play-cam", { scale: 1.16, x: -154, y: -102, duration: 0.45, ease: "power2.inOut" }, 3.7);
+  tl.to("#play-cam", { scale: 1, x: 0, y: 0, duration: 0.4, ease: "power2.inOut" }, 4.66);
+  tl.fromTo("#play-cap-in", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.8);
+  tl.to("#play-cap-in", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 5.9);
+  tl.fromTo("#play-w1-in", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 6.5);
+  tl.fromTo("#play-w2-in", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 7.7);
+  tl.fromTo("#play-w3-in", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 8.9);
+  tl.fromTo("#play-w4-in", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 10.1);
+  tl.to("#play-stage", { opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, 10.98);
+  window.__timelines["play"] = tl;
+</script>
+</template>

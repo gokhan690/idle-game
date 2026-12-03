@@ -1,0 +1,97 @@
+<template>
+<style>
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/OldStandardTT-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/OldStandardTT-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+  #root { position: absolute; inset: 0; overflow: hidden; background: #0c100d; font-family: "Barlow Semi Condensed", sans-serif; color: #ece6d2; }
+  .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .cam img, .cam video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  .cur { position: absolute; left: 0; top: 0; width: 60px; height: 72px; }
+  .cur-tip { transform-origin: 0 0; width: 60px; height: 72px; }
+
+  #sel-copy { position: absolute; left: 1030px; top: 140px; width: 800px; }
+  #sel-copy-in { font-family: "Old Standard TT", serif; font-weight: 700; font-size: 82px; line-height: 1.12; letter-spacing: 0.01em; text-shadow: 0 3px 0 rgba(0,0,0,0.6); }
+  .sel-w { display: inline-block; white-space: pre; }
+  .sel-gold { color: #f2d27a; }
+</style>
+<div id="root" data-composition-id="select" data-width="1920" data-height="1080">
+  <div id="sel-cam" class="cam">
+    <img id="sel-still" class="clip" data-start="0" data-duration="1.7" data-track-index="0" src="assets/start-still.jpg" alt="" />
+    <video id="sel-video" class="clip" data-start="1.6" data-duration="4.2667" data-track-index="1" muted playsinline src="assets/clip-a.mp4"></video>
+    <div id="sel-cur" class="clip cur" data-start="1.7" data-duration="4.1667" data-track-index="3" data-layout-ignore>
+      <div id="sel-cur-pos" class="cur"><div id="sel-cur-tip" class="cur-tip"><svg width="60" height="72" viewBox="0 0 30 36"><path d="M2 2 L2 28 L9 21.5 L14 33 L19 30.8 L14 19.6 L24 19.6 Z" fill="#ece6d2" stroke="#0c100d" stroke-width="2.2" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+  <div id="sel-copy" class="clip" data-start="1.95" data-duration="2.3" data-track-index="2">
+    <div id="sel-copy-in"><span class="sel-w">70'ten </span><span class="sel-w">fazla </span><span class="sel-w">ülke.</span><br /><span class="sel-w sel-gold">Hangisi </span><span class="sel-w sel-gold">senin?</span></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sel-cam", { scale: 1.9, x: -85, y: 0, filter: "blur(10px)" }, { filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 0);
+  tl.to("#sel-cam", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power2.inOut" }, 1.25);
+  tl.set("#sel-cur-pos", { x: 1500, y: 1150 }, 0);
+  tl.to("#sel-cur-pos", { x: 768, y: 845, duration: 0.407, ease: "power3.out" }, 1.78);
+  tl.to("#sel-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 2.217);
+  tl.to("#sel-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 2.277);
+  tl.to("#sel-cur-pos", { x: 1152, y: 845, duration: 0.337, ease: "power3.out" }, 2.45);
+  tl.to("#sel-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 2.817);
+  tl.to("#sel-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 2.877);
+  tl.to("#sel-cur-pos", { x: 384, y: 845, duration: 0.337, ease: "power3.out" }, 3.05);
+  tl.to("#sel-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 3.417);
+  tl.to("#sel-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 3.477);
+  tl.to("#sel-cur-pos", { x: 960, y: 974, duration: 0.4, ease: "power3.out" }, 3.72);
+  tl.to("#sel-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 4.15);
+  tl.to("#sel-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 4.21);
+  tl.to("#sel-cur-pos", { x: 1240, y: 1160, duration: 0.5, ease: "power2.in" }, 4.5);
+  tl.fromTo(".sel-w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out", stagger: 0.085 }, 2.0);
+  tl.to("#sel-copy-in", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 4.08);
+  window.__timelines["select"] = tl;
+</script>
+</template>

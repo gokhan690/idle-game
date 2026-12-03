@@ -1,0 +1,98 @@
+<template>
+<style>
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/BarlowSemiCondensed-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/OldStandardTT-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(assets/fonts/OldStandardTT-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+  #root { position: absolute; inset: 0; overflow: hidden; background: #0c100d; font-family: "Barlow Semi Condensed", sans-serif; color: #ece6d2; }
+  .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .cam img, .cam video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  .cur { position: absolute; left: 0; top: 0; width: 60px; height: 72px; }
+  .cur-tip { transform-origin: 0 0; width: 60px; height: 72px; }
+
+  #end-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(214,170,76,0.2), transparent 60%), linear-gradient(180deg, #151a14, #0c100d 60%); }
+  .row { position: absolute; left: 0; width: 1920px; text-align: center; }
+  #end-kicker { top: 232px; }
+  #end-kicker-in { font-weight: 700; font-size: 34px; letter-spacing: 0.24em; color: #d6aa4c; }
+  #end-title { top: 290px; }
+  #end-title-in { display: inline-block; padding: 0 12px 16px; font-family: "Old Standard TT", serif; font-weight: 700; font-size: 196px; line-height: 1.05; letter-spacing: 0.03em; white-space: nowrap; background: linear-gradient(180deg, #fff6d8 0%, #d9c58d 38%, #8d7638 52%, #e6d29a 70%, #b49a55 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #end-rule { top: 548px; }
+  #end-rule-in { display: inline-block; width: 520px; height: 4px; background: #d6aa4c; }
+  #end-cta { top: 640px; }
+  #end-cta-in { display: inline-block; padding: 26px 64px 30px; font-weight: 700; font-size: 52px; color: #f4f0dc; background: linear-gradient(180deg, #5f7330, #43521f); border: 2px solid #a9bb63; border-radius: 6px; box-shadow: 0 8px 0 rgba(0,0,0,0.45); }
+  #end-url { top: 826px; }
+  #end-url-in { font-weight: 500; font-size: 44px; letter-spacing: 0.02em; color: #ece6d2; }
+</style>
+<div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+  <div id="end-glow"></div>
+  <div id="end-kicker" class="clip row" data-start="0.5" data-duration="4.1333" data-track-index="0"><span id="end-kicker-in">1936 — 1945 · BÜYÜK STRATEJİ</span></div>
+  <div id="end-title" class="clip row" data-start="0.15" data-duration="4.4833" data-track-index="1"><span id="end-title-in">DEMIR CEPHE</span></div>
+  <div id="end-rule" class="clip row" data-start="0.55" data-duration="4.0833" data-track-index="2" data-layout-ignore><span id="end-rule-in"></span></div>
+  <div id="end-cta" class="clip row" data-start="1.05" data-duration="3.5833" data-track-index="3"><span id="end-cta-in">Tarayıcında ücretsiz oyna</span></div>
+  <div id="end-url" class="clip row" data-start="1.4" data-duration="3.2333" data-track-index="4"><span id="end-url-in">gokhan690.github.io/idle-game</span></div>
+  <div id="end-cur" class="clip cur" data-start="1.5" data-duration="3.1333" data-track-index="5" data-layout-ignore>
+    <div id="end-cur-pos" class="cur"><div id="end-cur-tip" class="cur-tip"><svg width="60" height="72" viewBox="0 0 30 36"><path d="M2 2 L2 28 L9 21.5 L14 33 L19 30.8 L14 19.6 L24 19.6 Z" fill="#ece6d2" stroke="#0c100d" stroke-width="2.2" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#end-glow", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+  tl.fromTo("#end-title-in", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.out" }, 0.2);
+  tl.fromTo("#end-kicker-in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.55);
+  tl.fromTo("#end-rule-in", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.6);
+  tl.fromTo("#end-cta-in", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)" }, 1.1);
+  tl.fromTo("#end-url-in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.45);
+  tl.set("#end-cur-pos", { x: 1500, y: 1150 }, 0);
+  tl.to("#end-cur-pos", { x: 1000, y: 742, duration: 0.47, ease: "power3.out" }, 1.55);
+  tl.to("#end-cur-tip", { scale: 0.8, duration: 0.06, ease: "power2.in" }, 2.05);
+  tl.to("#end-cur-tip", { scale: 1, duration: 0.14, ease: "power2.out" }, 2.11);
+  tl.to("#end-cta-in", { scale: 0.96, filter: "brightness(1.35)", duration: 0.07, ease: "power2.in" }, 2.08);
+  tl.to("#end-cta-in", { scale: 1, filter: "brightness(1.12)", duration: 0.25, ease: "power2.out" }, 2.16);
+  window.__timelines["end"] = tl;
+</script>
+</template>
